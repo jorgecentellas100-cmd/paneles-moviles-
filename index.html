@@ -90,8 +90,8 @@ body[data-view="all"] svg#plan{height:min(82vh,78vw)}
 #plan .zone{fill:var(--c6);fill-opacity:.22;stroke:var(--c3);stroke-width:2px;stroke-dasharray:9 5;vector-effect:non-scaling-stroke}
 body[data-view="all"] #plan .zone{fill-opacity:.6}
 #plan .trk{fill:var(--c6);fill-opacity:.55;stroke:var(--c2);stroke-width:1px;stroke-dasharray:5 3;vector-effect:non-scaling-stroke}
-#plan .badge circle{fill:var(--c2)}
-#plan .badge text{fill:#fff;font-size:.42px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+#plan .badge circle{fill:var(--c1);stroke:#fff;stroke-width:2px;vector-effect:non-scaling-stroke}
+#plan .badge text{fill:#fff;font-size:.46px;font-weight:800;text-anchor:middle;dominant-baseline:central;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
 #plan .lbl{font-size:.34px;fill:var(--c2);font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:.1px;stroke-linejoin:round}
 #plan .zlbl{font-size:.3px;font-weight:800;letter-spacing:.14em;fill:var(--c3);text-transform:uppercase}
 /* paneles */
@@ -193,7 +193,7 @@ body[data-rays="off"] #rays{display:none}
         <li><svg width="34" height="14" viewBox="0 0 34 14"><rect x="1" y="4" width="32" height="6" fill="#D2E3EF" fill-opacity=".7" stroke="#185685" stroke-dasharray="3 2"/><g fill="#639CC7" stroke="#185685" stroke-width=".6"><rect x="4" y="5.6" width="4.4" height="2.8"/><rect x="9.4" y="5.6" width="4.4" height="2.8"/><rect x="14.8" y="5.6" width="4.4" height="2.8"/><rect x="20.2" y="5.6" width="4.4" height="2.8"/><rect x="25.6" y="5.6" width="4.4" height="2.8"/></g></svg>Lamas</li>
         <li><svg width="34" height="14" viewBox="0 0 34 14"><rect x="1" y="4" width="32" height="6" fill="#103957" stroke="#103957"/></svg>Puerta</li>
       </ul>
-      <p class="foot" style="margin-top:10px">Los rayos azules parten de la salida de la escalera y muestran qué se ve desde allí en cada uso.</p>
+      <p class="foot" style="margin-top:10px">Los números 1 a 4 marcan cada guía, junto al extremo donde se recogen sus paneles. Los rayos azules parten de la salida de la escalera y muestran qué se ve desde allí en cada uso.</p>
     </div>
 
     <div class="card">
@@ -328,15 +328,26 @@ var zl=el('text',{class:'zlbl',x:7.1,y:Y(27.75)},gBase);zl.textContent='Zona de 
 
 var gTr=el('g',{},svg);
 RAILS.forEach(function(r){el('line',{class:'rail',x1:r.ax==='y'?r.c:r.a,x2:r.ax==='y'?r.c:r.b,y1:r.ax==='y'?Y(r.a):Y(r.c),y2:r.ax==='y'?Y(r.b):Y(r.c)},gTr);});
-Object.keys(TRACKS).forEach(function(id){
-  var r=TRACKS[id].rect;
-  el('rect',{class:'trk',x:r[0],y:Y(r[3]),width:r[2]-r[0],height:r[3]-r[1]},gTr);
-  var bx=TRACKS[id].ax==='y'?r[2]+0.35:r[0]+0.05, by=TRACKS[id].ax==='y'?r[3]-0.35:r[3]+0.38;
-  if(id==='2'){by=r[1]+0.35;bx=r[2]+0.35;}
+/* los cuatro recuadros del DXF, unidos en un solo contorno: la 3 y la 4 llegan hasta la línea 1 y la 2 baja hasta tocar la 1 */
+(function(){
+  /* mismo ancho en las dos guías verticales (1 y 2) y mismo ancho en las dos horizontales (3 y 4) */
+  var xa=12.686, xb=14.160, ya3=15.0435, yb3=16.9105, ya4=21.857, yb4=23.724, xw=5.409;
+  var pts=[[xa,10.626],[xb,10.626],[xb,27.592],[xa,27.592],[xa,yb4],[xw,yb4],[xw,ya4],[xa,ya4],[xa,yb3],[xw,yb3],[xw,ya3],[xa,ya3]];
+  el('path',{class:'trk',d:'M'+pts.map(function(q){return q[0]+' '+Y(q[1]);}).join('L')+'Z'},gTr);
+})();
+/* número de cada guía, junto al extremo donde se recogen sus paneles (3 y 4: fachada · 1: fondo sur · 2: muro norte) */
+var curVB=[5.2,-29.3,13.7,19.4];
+var BADGES={1:[14.5,11.55],2:[14.5,25.6],3:[5.95,15.977],4:[5.95,22.751]}, badgeEls=[];
+Object.keys(BADGES).forEach(function(id){
   var b=el('g',{class:'badge'},gTr);
-  el('circle',{cx:bx,cy:Y(by),r:.26},b);
-  var tx=el('text',{x:bx,y:Y(by)},b);tx.textContent=id;
+  el('circle',{r:.3},b);
+  var tx=el('text',{},b);tx.textContent=id;
+  badgeEls.push({g:b,x:BADGES[id][0],y:BADGES[id][1]});
 });
+function placeBadges(){
+  var k=Math.min(curVB[2]/13.7,1.9);
+  badgeEls.forEach(function(b){b.g.setAttribute('transform','translate('+b.x+' '+Y(b.y)+') scale('+k.toFixed(3)+')');});
+}
 
 /* salida de la escalera */
 var gEx=el('g',{},svg);
@@ -504,7 +515,7 @@ function goto(name,instant){
 
 /* ---------- vista zona / conjunto ---------- */
 var VB={zone:[5.2,-29.3,13.7,19.4], all:[2.0,-30.2,37.6,26.0]};
-var curVB=VB.zone.slice(), vbRaf=0;
+curVB=VB.zone.slice();var vbRaf=0;
 function setView(v,instant){
   document.body.setAttribute('data-view',v);
   Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-view')===v?'true':'false');});
@@ -515,6 +526,7 @@ function setView(v,instant){
     var u=D?ease((now-t0)/D):1;
     curVB=from.map(function(a,i){return a+(to[i]-a)*u;});
     svg.setAttribute('viewBox',curVB.map(function(n){return n.toFixed(3);}).join(' '));
+    placeBadges();
     if(u<1){vbRaf=requestAnimationFrame(f);}
   }
   vbRaf=requestAnimationFrame(f);
