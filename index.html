@@ -90,8 +90,9 @@ body[data-view="all"] svg#plan{height:min(82vh,78vw)}
 #plan .zone{fill:var(--c6);fill-opacity:.22;stroke:var(--c3);stroke-width:2px;stroke-dasharray:9 5;vector-effect:non-scaling-stroke}
 body[data-view="all"] #plan .zone{fill-opacity:.6}
 #plan .trk{fill:var(--c6);fill-opacity:.55;stroke:var(--c2);stroke-width:1px;stroke-dasharray:5 3;vector-effect:non-scaling-stroke}
+#plan .lead{stroke:var(--c1);stroke-width:2.5px;stroke-linecap:round;vector-effect:non-scaling-stroke}
 #plan .badge circle{fill:var(--c1);stroke:#fff;stroke-width:2px;vector-effect:non-scaling-stroke}
-#plan .badge text{fill:#fff;font-size:.46px;font-weight:800;text-anchor:middle;dominant-baseline:central;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+#plan .badge text{fill:#fff;font-size:.46px;font-weight:800;text-anchor:middle;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
 #plan .lbl{font-size:.34px;fill:var(--c2);font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:.1px;stroke-linejoin:round}
 #plan .zlbl{font-size:.3px;font-weight:800;letter-spacing:.14em;fill:var(--c3);text-transform:uppercase}
 /* paneles */
@@ -337,17 +338,39 @@ RAILS.forEach(function(r){el('line',{class:'rail',x1:r.ax==='y'?r.c:r.a,x2:r.ax=
 })();
 /* número de cada guía, junto al extremo donde se recogen sus paneles (3 y 4: fachada · 1: fondo sur · 2: muro norte) */
 var curVB=[5.2,-29.3,13.7,19.4];
-var BADGES={1:[14.5,11.55],2:[14.5,25.6],3:[5.95,15.977],4:[5.95,22.751]}, badgeEls=[];
-Object.keys(BADGES).forEach(function(id){
-  var b=el('g',{class:'badge'},gTr);
-  el('circle',{r:.3},b);
-  var tx=el('text',{},b);tx.textContent=id;
-  badgeEls.push({g:b,x:BADGES[id][0],y:BADGES[id][1]});
+/* un número por guía, pegado a su pila de paneles y de tamaño constante en pantalla */
+var BR=.3, badgeEls={}, bpos={
+  1:{x:14.5,y:11.55,lend:13.86,dir:1},   /* al este de la pila del fondo sur */
+  2:{x:14.5,y:25.6, lend:13.86,dir:1},   /* al este de la pila junto al muro norte */
+  3:{x:5.95,y:15.977,lend:6.9,dir:-1},   /* al oeste de la pila pegada a la fachada */
+  4:{x:5.95,y:22.751,lend:6.9,dir:-1}
+};
+[1,2,3,4].forEach(function(id){
+  var l=el('line',{class:'lead'},gTr);
+  var g=el('g',{class:'badge'},gTr);
+  el('circle',{r:BR},g);
+  var tx=el('text',{dy:'.36em'},g);tx.textContent=id;
+  badgeEls[id]={g:g,l:l};
 });
-function placeBadges(){
-  var k=Math.min(curVB[2]/13.7,1.9);
-  badgeEls.forEach(function(b){b.g.setAttribute('transform','translate('+b.x+' '+Y(b.y)+') scale('+k.toFixed(3)+')');});
+function setBadges(name){
+  var c=CFG[name], f1=c[1][0], l2=c[2][c[2].length-1];
+  if(f1.t==='lo'){bpos[1].y=10.99+(f1.n-1)*.06;bpos[1].lend=13.86;}else{bpos[1].y=11.36;bpos[1].lend=13.5;}
+  bpos[2].y=l2.t==='hi'?26.02-(l2.n-1)*.06:25.6;
+  placeBadges();
 }
+function placeBadges(){
+  var r=svg.getBoundingClientRect(), vb=curVB;
+  var s=Math.min(r.width/vb[2],r.height/vb[3]); if(!(s>0)){s=40;}
+  var t=Math.max(0,Math.min(1,(vb[2]-13.7)/(37.6-13.7)));
+  var rpx=17-4*t, rw=rpx/s, gap=9/s, k=rw/BR;
+  [1,2,3,4].forEach(function(id){
+    var b=bpos[id], e=badgeEls[id], bx=b.lend+b.dir*(rw+gap);
+    e.g.setAttribute('transform','translate('+bx.toFixed(3)+' '+Y(b.y).toFixed(3)+') scale('+k.toFixed(3)+')');
+    e.l.setAttribute('x1',(bx-b.dir*rw).toFixed(3));e.l.setAttribute('x2',b.lend);
+    e.l.setAttribute('y1',Y(b.y).toFixed(3));e.l.setAttribute('y2',Y(b.y).toFixed(3));
+  });
+}
+window.addEventListener('resize',placeBadges);
 
 /* salida de la escalera */
 var gEx=el('g',{},svg);
@@ -479,6 +502,7 @@ function goto(name,instant){
   document.body.setAttribute('data-cfg',name);
   Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-cfg')===name?'true':'false');});
   setInfo(name);
+  setBadges(name);
   var lay=layout(name);
   var tracks={};panels.forEach(function(p){(tracks[p.id]=tracks[p.id]||[]).push(p);});
   var plans=[];
