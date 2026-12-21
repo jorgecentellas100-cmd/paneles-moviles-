@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Paneles móviles · cuatro usos de una misma planta</title>
-<meta name="description" content="Una misma zona, cuatro usos: espacio diáfano, de exposiciones, de espera y de trabajo, solo moviendo los paneles de las cuatro guías.">
+<title>Paneles móviles · cuatro usos y usos infinitos de una misma planta</title>
+<meta name="description" content="Una misma zona, cuatro usos: espacio diáfano, de exposiciones, de espera y de trabajo, solo moviendo los paneles de las cuatro guías, y un modo aleatorio con usos infinitos.">
 <style>
 :root{
   --c1:#103957; /* azul profundo: títulos y elementos principales */
@@ -36,6 +36,7 @@ button{font:inherit;color:inherit}
   .tab .n{width:28px;height:28px;font-size:.85rem;grid-row:1}
   .tab span{display:none}
   .tab b{font-size:.9rem}
+  .tab[data-cfg="azar"]{grid-column:1/-1}
 }
 h1{font-size:1.45rem;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em;color:var(--c1)}
 .lead{margin:0;color:var(--c2);font-size:.95rem}
@@ -59,7 +60,7 @@ h1{font-size:1.45rem;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em;color
 .stat{flex:1;background:var(--c7);border:1px solid var(--c6);border-radius:10px;padding:8px 10px}
 .stat b{display:block;font-size:1.25rem;line-height:1.1;color:var(--c1)}
 .stat small{color:var(--c2);font-size:.75rem}
-.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:.85rem;margin:0;padding:0;list-style:none}
+.legend{display:grid;grid-template-columns:1fr;gap:8px 12px;font-size:.85rem;margin:0;padding:0;list-style:none}
 .legend li{display:flex;align-items:center;gap:8px}
 .legend svg{flex:none}
 .seg{display:inline-flex;border:1.5px solid var(--c5);border-radius:999px;overflow:hidden;background:#fff}
@@ -98,16 +99,10 @@ body[data-view="all"] #plan .zone{fill-opacity:.6}
 #plan .zlbl{font-size:.3px;font-weight:800;letter-spacing:.14em;fill:var(--c3);text-transform:uppercase}
 /* paneles */
 #plan .panel .base{vector-effect:non-scaling-stroke;stroke:var(--c1);stroke-width:.8px}
-#plan .p-op .base{fill:var(--c3);stroke:var(--c1)}
-#plan .p-pu .base{fill:var(--c1);stroke:var(--c1)}
 #plan .p-gl .base{fill:var(--c5);fill-opacity:.6;stroke:var(--c3)}
 #plan .p-gl .gline{stroke:var(--c3);stroke-width:.6px;vector-effect:non-scaling-stroke}
 #plan .p-la .base{fill:var(--c6);fill-opacity:.7;stroke:var(--c2);stroke-dasharray:3 2}
 #plan .p-la .slat{fill:var(--c4);stroke:var(--c2);stroke-width:.5px;vector-effect:non-scaling-stroke}
-#plan .swing{fill:none;stroke:var(--c1);stroke-width:.8px;stroke-dasharray:3 2;vector-effect:non-scaling-stroke}
-#plan .leaf{stroke:var(--c1);stroke-width:1.2px;vector-effect:non-scaling-stroke}
-#plan .art{fill:var(--c6);opacity:0;transition:opacity .5s}
-body[data-cfg="expo"] #plan .art{opacity:1}
 #plan .fx{opacity:0;transition:opacity .5s;pointer-events:none}
 body[data-cfg="diafano"] #plan #fx-diafano,
 body[data-cfg="expo"] #plan #fx-expo,
@@ -143,14 +138,15 @@ body[data-rays="off"] #rays{display:none}
       <p class="eyebrow"><a class="back" href="../">← Sistemas de la rehabilitación</a></p>
       <p class="eyebrow">Paneles móviles · planta</p>
       <h1>Una zona, cuatro usos</h1>
-      <p class="lead">Solo se mueven los paneles de las cuatro guías: corren por su eje sin límite de recorrido, pueden llegar hasta chocar con otra guía y giran 90° para apilarse o abrirse en aletas. Pulsa un uso y mira cómo se reorganiza el espacio.</p>
+      <p class="lead">Solo se mueven los paneles de las cuatro guías: corren por su eje sin límite de recorrido, pueden llegar hasta chocar con otra guía y giran 90° para apilarse o abrirse en aletas. Pulsa un uso y mira cómo se reorganiza el espacio. El botón 5 los coloca al azar dentro de sus líneas: cada pulsación es un uso nuevo.</p>
     </div>
 
     <div class="tabs" id="tabs" role="group" aria-label="Uso del espacio">
       <button class="tab" data-cfg="diafano" aria-pressed="true"><i class="n">1</i><b>Espacio diáfano</b><span>Paneles recogidos en los extremos</span></button>
       <button class="tab" data-cfg="expo" aria-pressed="false"><i class="n">2</i><b>Espacio de exposiciones</b><span>Paneles por el medio</span></button>
       <button class="tab" data-cfg="espera" aria-pressed="false"><i class="n">3</i><b>Espacio de espera</b><span>Con algún tabique por el medio</span></button>
-      <button class="tab" data-cfg="trabajo" aria-pressed="false"><i class="n">4</i><b>Espacio de trabajo</b><span>Tabiques que tapan el corredor interior, justo donde sales al subir la escalera</span></button>
+      <button class="tab" data-cfg="trabajo" aria-pressed="false"><i class="n">4</i><b>Espacio de trabajo</b><span>Tabiques que cierran el corredor interior, justo donde sales al subir la escalera</span></button>
+      <button class="tab" data-cfg="azar" aria-pressed="false"><i class="n">5</i><b>Aleatorio · usos infinitos</b><span>Cada panel al azar dentro de su línea; pulsa otra vez para otra disposición</span></button>
     </div>
   </div>
 
@@ -172,23 +168,21 @@ body[data-rays="off"] #rays{display:none}
       <p class="sub" id="info-s"></p>
       <div id="info-b"></div>
       <div class="stats">
-        <div class="stat"><b id="n-dep">0</b><small>paneles desplegados</small></div>
-        <div class="stat"><b id="n-rec">35</b><small>paneles recogidos</small></div>
+        <div class="stat"><b id="n-dep">0</b><small id="l-dep">paneles desplegados</small></div>
+        <div class="stat"><b id="n-rec">35</b><small id="l-rec">paneles recogidos</small></div>
       </div>
     </div>
 
     <div class="card legendcard">
       <p class="eyebrow">Tipos de panel (0,85 × 2,60 m)</p>
       <ul class="legend">
-        <li><svg width="34" height="14" viewBox="0 0 34 14"><rect x="1" y="4" width="32" height="6" fill="#2072AF" stroke="#103957"/></svg>Ciego</li>
-        <li><svg width="34" height="14" viewBox="0 0 34 14"><rect x="1" y="4" width="32" height="6" fill="#A6C7DF" fill-opacity=".6" stroke="#2072AF"/><line x1="3" x2="31" y1="7" y2="7" stroke="#2072AF"/></svg>Vidrio</li>
-        <li><svg width="34" height="14" viewBox="0 0 34 14"><rect x="1" y="4" width="32" height="6" fill="#D2E3EF" fill-opacity=".7" stroke="#185685" stroke-dasharray="3 2"/><g fill="#639CC7" stroke="#185685" stroke-width=".6"><rect x="4" y="5.6" width="4.4" height="2.8"/><rect x="9.4" y="5.6" width="4.4" height="2.8"/><rect x="14.8" y="5.6" width="4.4" height="2.8"/><rect x="20.2" y="5.6" width="4.4" height="2.8"/><rect x="25.6" y="5.6" width="4.4" height="2.8"/></g></svg>Lamas</li>
-        <li><svg width="34" height="14" viewBox="0 0 34 14"><rect x="1" y="4" width="32" height="6" fill="#103957" stroke="#103957"/></svg>Puerta</li>
+        <li><svg width="34" height="14" viewBox="0 0 34 14"><rect x="1" y="4" width="32" height="6" fill="#A6C7DF" fill-opacity=".6" stroke="#2072AF"/><line x1="3" x2="31" y1="7" y2="7" stroke="#2072AF"/></svg>Vidrio · guías 1 y 2</li>
+        <li><svg width="34" height="14" viewBox="0 0 34 14"><rect x="1" y="4" width="32" height="6" fill="#D2E3EF" fill-opacity=".7" stroke="#185685" stroke-dasharray="3 2"/><g fill="#639CC7" stroke="#185685" stroke-width=".6"><rect x="4" y="5.6" width="4.4" height="2.8"/><rect x="9.4" y="5.6" width="4.4" height="2.8"/><rect x="14.8" y="5.6" width="4.4" height="2.8"/><rect x="20.2" y="5.6" width="4.4" height="2.8"/><rect x="25.6" y="5.6" width="4.4" height="2.8"/></g></svg>Lamas · guías 3 y 4</li>
       </ul>
-      <p class="foot" style="margin-top:10px">Los números 1 a 4 marcan cada guía, junto al extremo donde se recogen sus paneles. Los rayos azules parten de la salida de la escalera y muestran qué se ve desde allí en cada uso.</p>
+      <p class="foot" style="margin-top:10px">Los números 1 a 4 marcan cada guía, junto a un extremo de su recorrido. Los rayos azules parten de la salida de la escalera y muestran qué se ve desde allí en cada uso.</p>
     </div>
 
-    <p class="foot">Esquema de intención sobre la planta aportada (DXF). Las posiciones de los paneles son orientativas y los tipos de panel, intercambiables.</p>
+    <p class="foot">Esquema de intención sobre la planta aportada (DXF). Las posiciones de los paneles son orientativas.</p>
   </div>
 </div>
 
@@ -207,13 +201,13 @@ var L=0.85, TH=0.116, PITCH=0.12;
 var TRACKS={
   /* rect = recuadro dibujado en el DXF; s0/s1 = recorrido real de la guía (de muro a muro, sin quedarse en el recuadro) */
   1:{ax:'y', c:13.413, s0:10.93,  s1:26.08, n:10, rect:[12.838,10.626,14.005,19.987],
-     types:['op','gl','pu','op','op','op','op','op','la','la']},
+     types:['gl','gl','gl','gl','gl','gl','gl','gl','gl','gl']},
   2:{ax:'y', c:13.433, s0:10.93,  s1:26.08, n:9,  rect:[12.684,24.188,14.157,27.592],
-     types:['op','la','gl','op','op','la','gl','op','op']},
+     types:['gl','gl','gl','gl','gl','gl','gl','gl','gl']},
   3:{ax:'x', c:15.977, s0:6.91,   s1:13.35, n:8,  rect:[5.52,15.243,12.283,16.583],
-     types:['op','op','op','pu','la','la','gl','op']},
+     types:['la','la','la','la','la','la','la','la']},
   4:{ax:'x', c:22.751, s0:6.91,   s1:13.37, n:8,  rect:[5.409,21.857,11.848,23.724],
-     types:['op','op','op','la','la','op','gl','gl']}
+     types:['la','la','la','la','la','la','la','la']}
 };
 var RAILS=[{ax:'y',c:13.423,a:10.93,b:26.08},{ax:'x',c:15.977,a:6.91,b:13.37},{ax:'x',c:22.751,a:6.91,b:13.37}];
 var ZONE=[2.652,9.94,15.972,29.111];
@@ -255,17 +249,52 @@ var INFO={
     'Todos los paneles están recogidos, girados 90° y apilados: los de las guías 3 y 4 pegados a la fachada, los de la guía 1 al fondo, en el extremo sur, y los de la guía 2 contra el muro norte.',
     'La planta queda libre para un acto, una recepción o un montaje temporal, y desde la salida de la escalera se ve toda la zona.']},
   expo:{t:'Espacio de exposiciones',s:'Paneles por el medio',b:[
-    'Siete paneles de la guía 1 salen en aletas perpendiculares, de cara a la salida de la escalera. Las guías 3 y 4 avanzan hasta chocar con la aleta de su eje y forman dos paredes largas que cruzan el espacio.',
-    'Cada panel ofrece dos caras para colgar obra y entre las aletas quedan pasos de algo más de 1,2 m. El resto queda recogido contra la fachada, al fondo y junto al muro norte.']},
+    'Siete paneles de vidrio de la guía 1 salen en aletas perpendiculares, de cara a la salida de la escalera. Las guías 3 y 4, de lamas, avanzan hasta chocar con la aleta de su eje y forman dos paredes largas que cruzan el espacio.',
+    'Entre las aletas quedan pasos de algo más de 1,2 m y, al ser de vidrio, se ven unas a través de otras. El resto queda recogido contra la fachada, al fondo y junto al muro norte.']},
   espera:{t:'Espacio de espera',s:'Con algún tabique por el medio',b:[
-    'Solo se despliegan dos tabiques por el medio: en la guía 3 una mampara de lamas, vidrio y un panel ciego que llega hasta el eje de la guía 1, y en la guía 4 dos vidrios junto a ese mismo eje.',
-    'Separan la zona de asientos sin cerrarla y dejan pasar la luz de la fachada. La salida de la escalera queda despejada y el resto de paneles recogido.']},
-  trabajo:{t:'Espacio de trabajo',s:'Tabiques que tapan el corredor interior, justo donde sales al subir la escalera',b:[
-    'La guía 1 se despliega entera, 10 paneles, y tapa el corredor interior justo donde sales al subir la escalera; frente a esa salida los paneles son ciegos. La guía 2 baja hasta chocar con el final de la guía 1 y continúa la pared hasta el muro norte.',
-    'Las guías 3 y 4 salen de la fachada y chocan con esa pared continua: quedan tres zonas de trabajo, de unos 32, 44 y 21 m². Se comunican por un paso de 1,1 m junto a la fachada y por una puerta en la guía 3; la sur tiene además una puerta en la guía 1.']}
+    'Solo se despliegan dos tabiques por el medio, los dos de lamas: en la guía 3 una mampara de cuatro paneles que llega hasta el eje de la guía 1, y en la guía 4 dos paneles junto a ese mismo eje.',
+    'Separan la zona de asientos sin cerrarla y filtran la luz de la fachada. La salida de la escalera queda despejada y el resto de paneles recogido.']},
+  trabajo:{t:'Espacio de trabajo',s:'Tabiques que cierran el corredor interior, justo donde sales al subir la escalera',b:[
+    'La guía 1 se despliega entera, 10 paneles de vidrio, y cierra el corredor interior justo donde sales al subir la escalera: se ve a través, pero no se pasa. La guía 2 baja hasta chocar con el final de la guía 1 y continúa la pared de vidrio hasta el muro norte.',
+    'Las guías 3 y 4, de lamas, salen de la fachada y chocan con esa pared continua: quedan tres zonas de trabajo, de unos 32, 44 y 21 m². Se comunican por un paso de 1,1 m junto a la fachada.']},
+  azar:{t:'Aleatorio · usos infinitos',s:'Cada panel, al azar dentro de su línea',b:[
+    'Cada pulsación del botón 5 coloca los 35 paneles en un punto cualquiera de su guía y los gira al azar: alineados con la guía o en aleta. Siempre sin chocar entre sí ni con los muros.',
+    'Las guías 1 y 2, de vidrio, comparten la línea del fondo y no se cruzan; las 3 y 4, de lamas, salen de la fachada. Pulsa otra vez y aparece otra disposición.']}
 };
 
+/* ---------- modo aleatorio: cada panel en un punto cualquiera de su línea ---------- */
+var AZAR='azar', GAP=0.04, X_MAX=12.975; /* las guías 3 y 4 paran antes de la cara oeste de las aletas de la línea 1-2 */
+function scatter(n,a,b,pFin){
+  for(var tries=0;tries<500;tries++){
+    var ks=[],tot=0,i;
+    for(i=0;i<n;i++){var k=Math.random()<pFin?1:0;ks.push(k);tot+=k?TH:L;}
+    var free=(b-a)-tot-GAP*(n+1);
+    if(free<0)continue;
+    var cuts=[];for(i=0;i<n;i++)cuts.push(Math.random()*free);cuts.sort(function(x,y){return x-y;});
+    var out=[],pos=a+GAP,prev=0;
+    for(i=0;i<n;i++){
+      pos+=cuts[i]-prev;prev=cuts[i];
+      var len=ks[i]?TH:L;
+      out.push({s:pos+len/2,k:ks[i],st:0});
+      pos+=len+GAP;
+    }
+    return out;
+  }
+  return null;
+}
+function rnd(a,b){return a+Math.random()*(b-a);}
+function randomLayout(){
+  var spine=scatter(TRACKS[1].n+TRACKS[2].n,ROOM_Y0,ROOM_Y1,rnd(.3,.8));
+  return {
+    1:spine.slice(0,TRACKS[1].n),
+    2:spine.slice(TRACKS[1].n),
+    3:scatter(TRACKS[3].n,FACADE_X,X_MAX,rnd(.3,.8)),
+    4:scatter(TRACKS[4].n,FACADE_X,X_MAX,rnd(.3,.8))
+  };
+}
+
 function layout(name){
+  if(name===AZAR){return randomLayout();}
   var out={};
   for(var id in TRACKS){
     var T=TRACKS[id], segs=CFG[name][id], arr=[];
@@ -326,6 +355,7 @@ var BR=.3, badgeEls={}, bpos={
   badgeEls[id]={g:g,l:l};
 });
 function setBadges(name){
+  if(name===AZAR){bpos[1].y=11.45;bpos[1].lend=13.86;bpos[2].y=25.6;placeBadges();return;}
   var c=CFG[name], f1=c[1][0], l2=c[2][c[2].length-1];
   if(f1.t==='lo'){bpos[1].y=10.99+(f1.n-1)*.06;bpos[1].lend=13.86;}else{bpos[1].y=11.36;bpos[1].lend=13.5;}
   bpos[2].y=l2.t==='hi'?26.02-(l2.n-1)*.06:25.6;
@@ -388,7 +418,7 @@ var fD=el('g',{id:'fx-diafano',class:'fx'},gFx), fE=el('g',{id:'fx-expo',class:'
   rect(fT,7.7,24.5,9.1,25.2,'f',.04);rect(fT,10.1,24.5,11.5,25.2,'f',.04);
   circ(fT,8.4,23.95,.21,'chair');circ(fT,10.8,23.95,.21,'chair');
   var t4=el('text',{class:'lbl',x:9.6,y:Y(25.75),'text-anchor':'middle'},fT);t4.textContent='Zona de trabajo norte';
-  var t3=el('text',{class:'lbl',x:15.35,y:Y(14.0),'text-anchor':'middle'},fT);t3.textContent='Corredor oculto';
+  var t3=el('text',{class:'lbl',x:15.35,y:Y(14.0),'text-anchor':'middle'},fT);t3.textContent='Corredor cerrado';
 })();
 
 var gRays=el('g',{id:'rays'},svg);
@@ -399,19 +429,16 @@ var panels=[]; // {id,i,type,g,door,s,k}
 Object.keys(TRACKS).forEach(function(id){
   var T=TRACKS[id];
   for(var i=0;i<T.n;i++){
-    var type=T.types[i], g=el('g',{class:'panel p-'+type},gPan), door=null;
+    var type=T.types[i], g=el('g',{class:'panel p-'+type},gPan);
     el('rect',{class:'base',x:-L/2,y:-TH/2,width:L,height:TH},g);
     if(type==='la'){for(var j=-2;j<=2;j++){el('rect',{class:'slat',x:j*.154-.07,y:-.022,width:.14,height:.044},g);}}
     if(type==='gl'){el('line',{class:'gline',x1:-L/2+.04,x2:L/2-.04,y1:0,y2:0},g);}
-    if(type==='pu'){door=el('g',{},g);el('path',{class:'swing',d:'M0.4 0 A0.8 0.8 0 0 1 -0.4 0.8'},door);el('line',{class:'leaf',x1:-.4,y1:0,x2:-.4,y2:.8},door);}
-    if(type==='op'||type==='pu'){[-1,1].forEach(function(sg){el('rect',{class:'art',x:-.2,y:sg*(TH/2+.045)-.014,width:.4,height:.028},g);});}
-    panels.push({id:+id,i:i,type:type,g:g,door:door,s:0,k:1});
+    panels.push({id:+id,i:i,type:type,g:g,s:0,k:1});
   }
 });
 function place(p){
   var T=TRACKS[p.id], q=pose(T,p.s,p.k);
   p.g.setAttribute('transform','translate('+q.x.toFixed(3)+' '+Y(q.y).toFixed(3)+') rotate('+(-q.phi).toFixed(2)+')');
-  if(p.door){p.door.style.opacity=(1-p.k)<0.02?0:(1-p.k).toFixed(2);}
 }
 
 /* ---------- vista desde la escalera ---------- */
@@ -460,10 +487,17 @@ function drawRays(){
 var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var cfgName=null, raf=0;
 function ease(t){t=Math.max(0,Math.min(1,t));return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
-function counters(){
-  var dep=0;panels.forEach(function(p){if(!p.st)dep++;});
-  var d=document.getElementById('n-dep'), r=document.getElementById('n-rec');
+function counters(name){
+  var d=document.getElementById('n-dep'), r=document.getElementById('n-rec'), ld=document.getElementById('l-dep'), lr=document.getElementById('l-rec'), dep=0;
+  if(name===AZAR){
+    panels.forEach(function(p){if(p.k>.5)dep++;});
+    d.textContent=dep; r.textContent=panels.length-dep;
+    ld.textContent='paneles en aleta'; lr.textContent='alineados con su guía';
+    return;
+  }
+  panels.forEach(function(p){if(!p.st)dep++;});
   d.textContent=dep; r.textContent=panels.length-dep;
+  ld.textContent='paneles desplegados'; lr.textContent='paneles recogidos';
 }
 function setInfo(name){
   var I=INFO[name], b=document.getElementById('info-b');
@@ -471,7 +505,7 @@ function setInfo(name){
   b.innerHTML='';I.b.forEach(function(t){var p=document.createElement('p');p.textContent=t;b.appendChild(p);});
 }
 function goto(name,instant){
-  if(!CFG[name])return;
+  if(!CFG[name]&&name!==AZAR)return;
   document.body.setAttribute('data-cfg',name);
   Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-cfg')===name?'true':'false');});
   setInfo(name);
@@ -490,7 +524,7 @@ function goto(name,instant){
   cancelAnimationFrame(raf);
   if(instant||reduce){
     plans.forEach(function(q){q.p.s=q.s1;q.p.k=q.k1;q.p.st=q.st;place(q.p);});
-    counters();drawRays();cfgName=name;return;
+    counters(name);drawRays();cfgName=name;return;
   }
   var D=1300, t0=performance.now(), tot=D+Math.max.apply(null,plans.map(function(q){return q.delay;}));
   gRays.style.opacity=0;
@@ -504,7 +538,7 @@ function goto(name,instant){
       q.p.s=q.s0+(q.s1-q.s0)*sl; q.p.k=q.k0+(q.k1-q.k0)*rot; place(q.p);
     });
     if(el_<tot){raf=requestAnimationFrame(frame);}
-    else{plans.forEach(function(q){q.p.s=q.s1;q.p.k=q.k1;q.p.st=q.st;place(q.p);});counters();drawRays();gRays.style.opacity=1;}
+    else{plans.forEach(function(q){q.p.s=q.s1;q.p.k=q.k1;q.p.st=q.st;place(q.p);});counters(name);drawRays();gRays.style.opacity=1;}
   }
   raf=requestAnimationFrame(frame);
   cfgName=name;
@@ -545,7 +579,7 @@ raysBtn.addEventListener('click',function(){
 
 /* arranque: #diafano | #expo | #espera | #trabajo  y  ?vista=conjunto  */
 var h=(location.hash||'').replace('#',''), q=/[?&]vista=conjunto/.test(location.search);
-goto(CFG[h]?h:'diafano',true);
+goto((CFG[h]||h===AZAR)?h:'diafano',true);
 setView(q?'all':'zone',true);
 
 })();
